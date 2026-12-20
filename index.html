@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Dark — 逐句學習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #11131d;
+    --surface: #1b1f2e;
+    --surface-2: #242a3d;
+    --fg: #ece8de;
+    --muted: #8d90a6;
+    --accent: #d9663a;
+    --rule: rgba(236,232,222,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans TC', sans-serif;
+    padding: 28px 20px 48px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  header { margin-bottom: 18px; }
+  .title-row h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 6vw, 2.2rem);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+  .title-row .artist { font-size: 0.85rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+  .progress-wrap { margin-top: 16px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em;
+    margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace;
+  }
+  .progress-track { height: 6px; border-radius: 999px; background: var(--surface-2); cursor: pointer; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.2s; }
+
+  /* ---------- 影片 ---------- */
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 18px;
+  }
+  .video-wrap iframe, .video-wrap #yt-player, #yt-player-container { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .video-hint { font-size: 0.72rem; color: var(--muted); margin-top: 6px; text-align: center; }
+
+  [hidden] { display: none !important; }
+
+  .video-error {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    text-align: center; padding: 20px;
+    background: radial-gradient(circle at 70% 30%, rgba(217,102,58,0.18), transparent 60%), var(--surface);
+  }
+  .video-error .ve-title { font-weight: 700; font-size: 1.05rem; }
+  .video-error .ve-msg { font-size: 0.82rem; color: var(--muted); }
+  .video-error .ve-link {
+    margin-top: 8px; padding: 9px 18px; border-radius: 999px;
+    background: var(--accent); color: var(--bg); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+  }
+
+  .video-swap {
+    display: flex; gap: 8px; margin-top: 10px;
+  }
+  .video-swap input {
+    flex: 1; min-width: 0; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--rule); background: var(--surface-2); color: var(--fg);
+    font-size: 0.8rem; font-family: inherit;
+  }
+  .video-swap button {
+    padding: 8px 16px; border-radius: 999px; border: none;
+    background: var(--surface-2); color: var(--fg); font-size: 0.8rem; cursor: pointer;
+    border: 1px solid var(--rule);
+  }
+
+  /* ---------- 逐句卡片 ---------- */
+  main { padding-top: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 26px 22px;
+    text-align: center;
+    min-height: 160px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  }
+  .card .jp { font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.55; }
+  .card .ro { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.85rem; color: var(--muted); }
+  .card .zh { font-size: 1rem; color: var(--fg); opacity: 0.85; line-height: 1.5; }
+  .card.hide-jp .jp, .card.hide-ro .ro, .card.hide-zh .zh { display: none; }
+
+  ruby rt { font-size: 0.45em; color: var(--muted); font-weight: 400; user-select: none; }
+  .furigana-loading { font-size: 0.72rem; color: var(--muted); font-style: italic; }
+
+  .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .toggle-btn {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--rule);
+    background: var(--surface); color: var(--muted); font-size: 0.78rem; cursor: pointer;
+  }
+  .toggle-btn.on { color: var(--accent); border-color: var(--accent); }
+
+  .nav-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+  .nav-btn {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule);
+    background: var(--surface); color: var(--fg); font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .nav-btn.primary { background: var(--accent); color: var(--bg); border: none; font-size: 1.3rem; width: 52px; height: 52px; }
+
+  /* ---------- 完整歌詞 ---------- */
+  details.full-list { margin-top: 28px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); overflow: hidden; }
+  details.full-list summary { padding: 12px 16px; cursor: pointer; font-size: 0.86rem; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "+ "; color: var(--accent); font-family: 'IBM Plex Mono', monospace; }
+  details[open] summary::before { content: "− "; }
+  #full-list-body { padding: 0 16px 16px; }
+  .line-group { padding-block: 10px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+  .line-group.section-break { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--rule); }
+  .line-group:last-child { border-bottom: none; }
+  .line-group .jp { font-family: 'Noto Serif JP', serif; font-size: 0.98rem; line-height: 1.5; }
+  .line-group .ro { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+  .line-group .zh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+  .line-group.current-line { background: var(--surface-2); margin-inline: -16px; padding-inline: 16px; border-radius: 6px; }
+
+  footer { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 0.74rem; color: var(--muted); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="title-row">
+      <h1 id="song-title">After Dark</h1>
+      <div class="artist" id="song-artist">ASIAN KUNG-FU GENERATION</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>進度</span>
+        <span id="line-counter">第 1 / 1 句</span>
+      </div>
+      <div class="progress-track" id="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="video-wrap">
+    <div id="yt-player-container"><div id="yt-player"></div></div>
+    <div class="video-error" id="video-error" hidden>
+      <div class="ve-title">這部影片的上傳者停用了嵌入播放</div>
+      <div class="ve-msg" id="video-error-msg"></div>
+      <a class="ve-link" id="video-error-link" target="_blank" rel="noopener">在 YouTube 開啟</a>
+    </div>
+  </div>
+  <div class="video-hint">影片會跟著目前這句自動跳轉；時間點是抓大概位置，不是逐字精準對位</div>
+  <div class="video-swap">
+    <input type="text" id="video-swap-input" placeholder="影片播不了的話，貼別的YouTube連結或影片ID試試">
+    <button id="video-swap-btn">套用</button>
+  </div>
+
+  <div class="furigana-loading" id="furigana-status" hidden>假名注音準備中…</div>
+
+  <main>
+    <div class="card" id="card">
+      <div class="jp" id="card-jp"></div>
+      <div class="ro" id="card-ro"></div>
+      <div class="zh" id="card-zh"></div>
+    </div>
+
+    <div class="toggle-row">
+      <button class="toggle-btn on" id="toggle-jp">日文</button>
+      <button class="toggle-btn on" id="toggle-ro">拼音</button>
+      <button class="toggle-btn on" id="toggle-zh">中文</button>
+      <button class="toggle-btn" id="loop-btn">🔁 單句循環</button>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="prev-btn" aria-label="上一句">‹</button>
+      <button class="nav-btn primary" id="play-btn" aria-label="播放／暫停">▶</button>
+      <button class="nav-btn" id="next-btn" aria-label="下一句">›</button>
+    </div>
+  </main>
+
+  <details class="full-list">
+    <summary>查看完整歌詞（捲動版，點一句直接跳到那句＋影片同步跳轉）</summary>
+    <div id="full-list-body"></div>
+  </details>
+
+  <footer>
+    個人學習用途。歌詞內容、羅馬拼音與中文翻譯皆由使用者自行提供。時間點用語音辨識比對歌詞位置整理，可能有幾秒誤差。
+  </footer>
+
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/build/kuromoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/kuroshiro@1.2.1/dist/kuroshiro.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js"></script>
+<script>
+  const DEFAULT_TITLE = "After Dark";
+  const DEFAULT_ARTIST = "ASIAN KUNG-FU GENERATION";
+  const DEFAULT_VIDEO_ID = "RWwrk9PMB28"; // ASIAN KUNG-FU GENERATION 官方頻道「After Dark」，確認可嵌入
+  const DEFAULT_TIMESTAMPS = {
+    0: 30, 1: 40, 2: 50, 3: 53, 4: 54,
+    5: 59, 6: 64, 7: 69, 8: 78, 9: 81,
+    10: 87, 11: 95, 12: 108, 13: 118, 14: 121,
+    15: 124, 16: 129, 17: 140, 18: 145, 19: 150,
+    20: 155, 21: 159, 22: 169, 23: 172, 24: 178
+  };
+  const DEFAULT_LYRICS = `背中の影が延び切るその合間に逃げる
+senaka no kage ga nobikiru sono aima ni nigeru
+快趁身後影子延伸至極的瞬間逃脫
+
+剥がれ落ちた羽にも気付かずに飛ぶ
+hagareochita hane nimo kidukazuni tobu
+持續飛翔卻渾然不知身上羽翼早已脫落
+
+
+街角甘い匂い流涎
+machikado amai nioi ryuuzen
+巷口那甜美氣味令人垂涎
+
+遠く向こうから
+tooku mukou kara
+那似曾聽過的鳴啼
+
+何処かで聞いたような鳴き声
+dokokade kiita youna nakigoe
+自遠方傳來
+
+
+夜風が運ぶ淡い希望を乗せて
+yokaze ga hakobu awai kibou wo nosete
+乘上晚風捎來的渺茫希望
+
+何処まで行けるか
+dokomade yukeru ka
+究竟能去往何處
+
+それを拒むように世界は揺れて全てを奪い去る
+sore wo kobamu youni sekai wa yurete subete wo ubaisaru
+彷彿抗拒著 世界動盪不已將一切奪去
+
+夢なら覚めた
+yume nara sameta
+倘若是夢那就趕緊清醒
+
+だけど僕らはまだ何もしていない
+dakedo bokura wa mada nanimo shiteinai
+此刻我們還無所作為
+
+進め
+susume
+所以只管向前吧
+
+
+真昼の怠惰を断ち切るような素振りで浮かぶ
+mahiru no taida wo tachikiru youni soburide ukabu
+舉手投足之間透露著杜絕平日怠惰的決心
+
+生まれ落ちた雲まで見下ろすように飛ぶ
+umareochita kumo made miorosu youni tobu
+飛馳於天俯瞰匯聚成團的雲
+
+
+街角血の匂い流線
+machikado chi no nioi ryuusen
+巷口的鐵鏽血味流竄於空氣中
+
+遠く向こうから
+tooku mukou kara
+那似曾聽聞的哭聲
+
+何処かで聞いたような泣き声
+dokokade kiita youna nakigoe
+自遠方傳來
+
+
+ドロドロ流れる深く赤い月が現れて振られる采
+dorodoro nagareru fukaku akai tsuki ga arawarete furareru sai
+那緩緩飄出的深紅赤月於現身後也難逃受人驅使
+
+出鱈目な日々を断ち切りたい
+detaramena hibi wo tachikiritai
+故決意訣別荒唐過往
+
+何食わぬ顔で終わらぬように
+nankuwanukao de owaranu youni
+絕不裝得若無其事作罷
+
+
+夜風が運ぶ淡い希望を乗せて
+yokaze ga hakobu awai kibou wo nosete
+乘上晚風捎來的渺茫希望
+
+何処まで行けるか
+dokomade yukeru ka
+究竟能去往何處
+
+それを拒むように世界は揺れて全てを奪い去る
+sore wo kobamu youni sekai wa yurete subete wo ubaisaru
+彷彿抗拒著 世界動盪不已將一切奪去
+
+夢なら覚めた
+yume nara sameta
+倘若是夢那就趕緊清醒
+
+だけど僕らはまだ何もしていない
+dakedo bokura wa mada nanimo shiteinai
+此刻我們還無所作為
+
+進め
+susume
+所以只管向前吧`;
+
+  let state = {
+    blocks: [],
+    index: 0,
+    videoId: DEFAULT_VIDEO_ID,
+    timestamps: DEFAULT_TIMESTAMPS,
+    show: { jp: true, ro: true, zh: true }
+  };
+  let player = null;
+  let playerReady = false;
+  let loopEnabled = false;
+  let kuroshiroInstance = null;
+
+  function jpDisplay(b) { return (b && b.jpHtml) ? b.jpHtml : (b ? b.jp : ''); }
+
+  async function initFurigana() {
+    try {
+      const status = document.getElementById('furigana-status');
+      status.hidden = false;
+      const KuroshiroCtor = window.Kuroshiro.default || window.Kuroshiro;
+      const AnalyzerCtor = window.KuromojiAnalyzer.default || window.KuromojiAnalyzer;
+      kuroshiroInstance = new KuroshiroCtor();
+      await kuroshiroInstance.init(new AnalyzerCtor({ dictPath: "https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/" }));
+      for (const b of state.blocks) {
+        if (!b.jpHtml) {
+          b.jpHtml = await kuroshiroInstance.convert(b.jp, { mode: 'furigana', to: 'hiragana' });
+        }
+      }
+      status.hidden = true;
+      renderCard();
+      renderFullList();
+    } catch (e) {
+      document.getElementById('furigana-status').textContent = '假名注音載入失敗，先顯示原文（' + e.message + '）';
+    }
+  }
+
+  function parseLyrics(raw) {
+    const rawLines = raw.split('\n');
+    const blocks = [];
+    let buffer = [];
+    let blankRun = 0;
+    let pendingBreak = false;
+    for (const rawLine of rawLines) {
+      const line = rawLine.trim();
+      if (line === '') { blankRun++; continue; }
+      if (buffer.length === 0 && blankRun >= 2 && blocks.length > 0) pendingBreak = true;
+      blankRun = 0;
+      buffer.push(line);
+      if (buffer.length === 3) {
+        blocks.push({ jp: buffer[0], ro: buffer[1], zh: buffer[2], sectionBreak: pendingBreak });
+        buffer = [];
+        pendingBreak = false;
+      }
+    }
+    if (buffer.length === 3) blocks.push({ jp: buffer[0], ro: buffer[1], zh: buffer[2], sectionBreak: pendingBreak });
+    return blocks;
+  }
+
+  state.blocks = parseLyrics(DEFAULT_LYRICS);
+
+  function renderCard() {
+    const total = state.blocks.length;
+    const b = state.blocks[state.index] || { jp: '', ro: '', zh: '' };
+    document.getElementById('card-jp').innerHTML = jpDisplay(b);
+    document.getElementById('card-ro').textContent = b.ro;
+    document.getElementById('card-zh').textContent = b.zh;
+    document.getElementById('line-counter').textContent = `第 ${total ? state.index + 1 : 0} / ${total} 句`;
+    document.getElementById('progress-fill').style.width = total ? `${((state.index + 1) / total) * 100}%` : '0%';
+    document.getElementById('prev-btn').disabled = state.index <= 0;
+    document.getElementById('next-btn').disabled = state.index >= total - 1;
+    highlightFullList();
+  }
+
+  function renderFullList() {
+    const container = document.getElementById('full-list-body');
+    container.innerHTML = '';
+    state.blocks.forEach((b, i) => {
+      const div = document.createElement('div');
+      div.className = 'line-group' + (b.sectionBreak ? ' section-break' : '');
+      div.dataset.index = i;
+      const jp = document.createElement('div'); jp.className = 'jp'; jp.innerHTML = jpDisplay(b);
+      const ro = document.createElement('div'); ro.className = 'ro'; ro.textContent = b.ro;
+      const zh = document.createElement('div'); zh.className = 'zh'; zh.textContent = b.zh;
+      div.append(jp, ro, zh);
+      div.addEventListener('click', () => goTo(i));
+      container.appendChild(div);
+    });
+    highlightFullList();
+  }
+
+  function highlightFullList() {
+    document.querySelectorAll('#full-list-body .line-group').forEach(el => {
+      el.classList.toggle('current-line', Number(el.dataset.index) === state.index);
+    });
+  }
+
+  function initToggle(key, btnId) {
+    const btn = document.getElementById(btnId);
+    const apply = () => {
+      document.getElementById('card').classList.toggle('hide-' + key, !state.show[key]);
+      btn.classList.toggle('on', state.show[key]);
+    };
+    btn.addEventListener('click', () => { state.show[key] = !state.show[key]; apply(); });
+    apply();
+  }
+
+  function seekToLine(i, autoplay) {
+    const t = state.timestamps[i];
+    if (playerReady && typeof t === 'number') {
+      player.seekTo(t, true);
+      if (autoplay) player.playVideo();
+    }
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= state.blocks.length) return;
+    const wasPlaying = playerReady && player.getPlayerState() === 1;
+    state.index = i;
+    renderCard();
+    seekToLine(i, wasPlaying);
+  }
+
+  function updatePlayButton(isPlaying) {
+    document.getElementById('play-btn').textContent = isPlaying ? '⏸' : '▶';
+  }
+
+  function extractVideoId(input) {
+    if (!input) return null;
+    const trimmed = input.trim();
+    if (!trimmed) return null;
+    const m = trimmed.match(/(?:v=|\/shorts\/|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+    if (m) return m[1];
+    if (/^[a-zA-Z0-9_-]{6,}$/.test(trimmed)) return trimmed;
+    return null;
+  }
+
+  const ERROR_MESSAGES = {
+    2: '影片 ID 無效，檢查一下網址貼對了沒。',
+    5: 'HTML5 播放器發生錯誤。',
+    100: '找不到這部影片，可能已經被下架或設成不公開。',
+    101: '上傳者在 YouTube 後台關掉了「允許嵌入」，只能跳去 YouTube 本站看。',
+    150: '上傳者在 YouTube 後台關掉了「允許嵌入」，只能跳去 YouTube 本站看。'
+  };
+
+  function showVideoError(code) {
+    playerReady = false;
+    document.getElementById('yt-player-container').style.visibility = 'hidden';
+    const box = document.getElementById('video-error');
+    box.hidden = false;
+    document.getElementById('video-error-msg').textContent = ERROR_MESSAGES[code] || ('發生錯誤（代碼 ' + code + '）');
+    document.getElementById('video-error-link').href = 'https://www.youtube.com/watch?v=' + state.videoId;
+  }
+
+  function createPlayer(id) {
+    document.getElementById('video-error').hidden = true;
+    document.getElementById('yt-player-container').style.visibility = 'visible';
+    player = new YT.Player('yt-player', {
+      videoId: id,
+      playerVars: { rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { playerReady = true; },
+        onStateChange: (e) => updatePlayButton(e.data === 1),
+        onError: (e) => showVideoError(e.data)
+      }
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    createPlayer(state.videoId);
+  };
+
+  document.getElementById('video-swap-btn').addEventListener('click', () => {
+    const id = extractVideoId(document.getElementById('video-swap-input').value);
+    if (!id) return;
+    state.videoId = id;
+    if (player && player.loadVideoById) {
+      document.getElementById('video-error').hidden = true;
+      document.getElementById('yt-player-container').style.visibility = 'visible';
+      player.loadVideoById(id);
+    } else if (window.YT && window.YT.Player) {
+      createPlayer(id);
+    }
+  });
+
+  initToggle('jp', 'toggle-jp');
+  initToggle('ro', 'toggle-ro');
+  initToggle('zh', 'toggle-zh');
+  renderFullList();
+  renderCard();
+  initFurigana();
+
+  document.getElementById('prev-btn').addEventListener('click', () => goTo(state.index - 1));
+  document.getElementById('next-btn').addEventListener('click', () => goTo(state.index + 1));
+
+  document.getElementById('play-btn').addEventListener('click', () => {
+    if (!playerReady) return;
+    if (player.getPlayerState() === 1) player.pauseVideo();
+    else player.playVideo();
+  });
+
+  document.getElementById('loop-btn').addEventListener('click', () => {
+    loopEnabled = !loopEnabled;
+    document.getElementById('loop-btn').classList.toggle('on', loopEnabled);
+  });
+
+  document.getElementById('progress-track').addEventListener('click', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    goTo(Math.round(ratio * (state.blocks.length - 1)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goTo(state.index - 1);
+    if (e.key === 'ArrowRight') goTo(state.index + 1);
+    if (e.key === ' ') { e.preventDefault(); document.getElementById('play-btn').click(); }
+  });
+
+  function findIndexForTime(t) {
+    let idx = 0;
+    for (let i = 0; i < state.blocks.length; i++) {
+      const ts = state.timestamps[i];
+      if (typeof ts === 'number' && ts <= t + 0.1) idx = i;
+    }
+    return idx;
+  }
+
+  // 影片播放中：要嘛跟著自動跳下一句歌詞，要嘛（開了單句循環時）跳回這句開頭重複
+  setInterval(() => {
+    if (!playerReady) return;
+    if (player.getPlayerState() !== 1) return;
+    const cur = player.getCurrentTime();
+
+    if (loopEnabled) {
+      const curT = state.timestamps[state.index];
+      const nextT = state.timestamps[state.index + 1];
+      if (typeof curT !== 'number') return;
+      const end = typeof nextT === 'number' ? nextT : curT + 6;
+      if (cur >= end - 0.15) player.seekTo(curT, true);
+      return;
+    }
+
+    const newIndex = findIndexForTime(cur);
+    if (newIndex !== state.index) {
+      state.index = newIndex;
+      renderCard();
+    }
+  }, 250);
+</script>
+</body>
+</html>
