@@ -1,0 +1,512 @@
+{
+  "title": "アイドル (Idol)",
+  "artist": "YOASOBI",
+  "videoId": "ZRtdQ81jPUQ",
+  "footer": "個人學習用途。日文歌詞取自 Musixmatch 校對過的官方歌詞，羅馬拼音自動產生，中文翻譯為自行翻譯整理。時間點是用YouTube自動字幕的時間點內插估算，誤差可能比其他首歌稍大。",
+  "lines": [
+    {
+      "jp": "無敵の笑顔で荒らすメディア",
+      "ro": "muteki no egao de arasu media",
+      "zh": "用無敵的笑容席捲媒體",
+      "t": 5.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "知りたいその秘密ミステリアス",
+      "ro": "shiri taisono himitsu misuteriasu",
+      "zh": "好想知道那個神秘的秘密",
+      "t": 7.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "抜けてるとこさえ彼女のエリア",
+      "ro": "nuke terutokosae kanojo no eria",
+      "zh": "連那些脫線的小迷糊也是她的魅力範圍",
+      "t": 11.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "完璧で嘘つきな君は",
+      "ro": "kanpeki de usotsuki na kun ha",
+      "zh": "完美又滿口謊言的妳",
+      "t": 18.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "天才的なアイドル様",
+      "ro": "tensaiteki na aidoru sama",
+      "zh": "是天才般的偶像大人",
+      "t": 22.8,
+      "sectionBreak": false
+    },
+    {
+      "jp": "今日何食べた？",
+      "ro": "kyou nani tabeta ？",
+      "zh": "今天吃了什麼？",
+      "t": 24.7,
+      "sectionBreak": true
+    },
+    {
+      "jp": "好きな本は？",
+      "ro": "suki na hon ha ？",
+      "zh": "喜歡的書是？",
+      "t": 26.6,
+      "sectionBreak": false
+    },
+    {
+      "jp": "遊びに行くならどこに行くの？",
+      "ro": "asobi ni iku naradokoni iku no ？",
+      "zh": "如果要出去玩會去哪裡？",
+      "t": 28.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "何も食べてない",
+      "ro": "nanimo tabete nai",
+      "zh": "什麼都沒吃",
+      "t": 31.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "それは内緒",
+      "ro": "soreha naisho",
+      "zh": "那是秘密",
+      "t": 33.7,
+      "sectionBreak": false
+    },
+    {
+      "jp": "何を聞かれても のらりくらり",
+      "ro": "naniwo kika retemo   norarikurari",
+      "zh": "不管被問什麼都含糊帶過",
+      "t": 35.7,
+      "sectionBreak": false
+    },
+    {
+      "jp": "そう 淡々と",
+      "ro": "sou   tantan to",
+      "zh": "就這樣 淡然地",
+      "t": 37.8,
+      "sectionBreak": false
+    },
+    {
+      "jp": "だけど燦々と",
+      "ro": "dakedo san (kurikaesi) to",
+      "zh": "卻又燦爛地",
+      "t": 40.3,
+      "sectionBreak": false
+    },
+    {
+      "jp": "見えそうで見えない秘密は蜜の味",
+      "ro": "mie soude mie nai himitsu ha mitsu no aji",
+      "zh": "若隱若現的秘密嚐起來像蜜一樣甜",
+      "t": 43.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "あれもないないない",
+      "ro": "aremonainainai",
+      "zh": "這個也沒有沒有沒有",
+      "t": 45.9,
+      "sectionBreak": false
+    },
+    {
+      "jp": "これもないないない",
+      "ro": "koremonainainai",
+      "zh": "那個也沒有沒有沒有",
+      "t": 49.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "好きなタイプは？",
+      "ro": "suki na taipu ha ？",
+      "zh": "喜歡的類型是？",
+      "t": 52.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "相手は？",
+      "ro": "aite ha ？",
+      "zh": "對象是誰？",
+      "t": 55.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "さあ 答えて",
+      "ro": "saa   kotae te",
+      "zh": "來吧 回答我",
+      "t": 57.8,
+      "sectionBreak": false
+    },
+    {
+      "jp": "「誰かを好きになることなんて私分からなくてさ」",
+      "ro": "( dareka wo suki ninarukotonante watashi waka ranakutesa )",
+      "zh": "「喜歡上一個人這種事我也不太懂呢」",
+      "t": 60.0,
+      "sectionBreak": true
+    },
+    {
+      "jp": "嘘か本当か知り得ない",
+      "ro": "uso ka hontou ka shiri ena i",
+      "zh": "真假難辨",
+      "t": 63.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "そんな言葉にまた一人堕ちる",
+      "ro": "sonna kotoba nimata hitori ochiru",
+      "zh": "又有一個人因為這句話而淪陷",
+      "t": 67.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "また好きにさせる",
+      "ro": "mata suki nisaseru",
+      "zh": "又讓人不由自主地喜歡上妳",
+      "t": 70.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "誰もが目を奪われてく",
+      "ro": "daremo ga me wo ubawa reteku",
+      "zh": "所有人的目光都被奪走",
+      "t": 72.9,
+      "sectionBreak": true
+    },
+    {
+      "jp": "君は完璧で究極のアイドル",
+      "ro": "kun ha kanpeki de kyuukyoku no aidoru",
+      "zh": "妳是完美無缺的究極偶像",
+      "t": 76.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "金輪際現れない",
+      "ro": "konrinzai araware nai",
+      "zh": "絕對不會再出現第二個",
+      "t": 79.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "一番星の生まれ変わり あぁ",
+      "ro": "ichiban hoshi no umare kawari   aa",
+      "zh": "是第一顆星的轉世 啊",
+      "t": 81.7,
+      "sectionBreak": false
+    },
+    {
+      "jp": "その笑顔で愛してるで",
+      "ro": "sono egao de itoshi terude",
+      "zh": "用那個笑容說著「我愛你」",
+      "t": 84.3,
+      "sectionBreak": false
+    },
+    {
+      "jp": "誰も彼も虜にしていく",
+      "ro": "daremo kare mo toriko nishiteiku",
+      "zh": "把所有人都迷得神魂顛倒",
+      "t": 86.9,
+      "sectionBreak": false
+    },
+    {
+      "jp": "その瞳がその言葉が",
+      "ro": "sono hitomi gasono kotoba ga",
+      "zh": "那雙眼眸 那些話語",
+      "t": 88.9,
+      "sectionBreak": false
+    },
+    {
+      "jp": "嘘でも それは完全なアイ",
+      "ro": "uso demo   soreha kanzen na ai",
+      "zh": "就算是謊言 那也是完整無缺的愛",
+      "t": 90.7,
+      "sectionBreak": false
+    },
+    {
+      "jp": "はいはい あの子は特別です",
+      "ro": "haihai   ano ko ha tokubetsu desu",
+      "zh": "是是是 那孩子很特別",
+      "t": 92.2,
+      "sectionBreak": true
+    },
+    {
+      "jp": "我々はハナからおまけです",
+      "ro": "wareware ha hana karaomakedesu",
+      "zh": "我們打從一開始就只是附屬品",
+      "t": 93.6,
+      "sectionBreak": false
+    },
+    {
+      "jp": "お星さまの引き立て役Bです",
+      "ro": "o hoshi samano hikitate yaku B desu",
+      "zh": "是襯托那顆星星的B咖",
+      "t": 95.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "全てがあの子のお陰なわけない",
+      "ro": "subete gaano ko noo in nawakenai",
+      "zh": "一切都是託她的福？才不可能",
+      "t": 96.6,
+      "sectionBreak": false
+    },
+    {
+      "jp": "洒落臭い",
+      "ro": "sharakusai",
+      "zh": "少臭美了",
+      "t": 98.3,
+      "sectionBreak": false
+    },
+    {
+      "jp": "妬み 嫉妬なんてないわけがない",
+      "ro": "netami   shitto nantenaiwakeganai",
+      "zh": "怎麼可能沒有嫉妒和眼紅",
+      "t": 100.3,
+      "sectionBreak": false
+    },
+    {
+      "jp": "これはネタじゃない",
+      "ro": "koreha neta janai",
+      "zh": "這可不是開玩笑",
+      "t": 102.8,
+      "sectionBreak": false
+    },
+    {
+      "jp": "からこそ許せない",
+      "ro": "karakoso yuruse nai",
+      "zh": "正因如此才無法原諒",
+      "t": 105.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "完璧じゃない君じゃ許せない",
+      "ro": "kanpeki janai kun ja yuruse nai",
+      "zh": "不完美的妳我無法原諒",
+      "t": 108.4,
+      "sectionBreak": false
+    },
+    {
+      "jp": "自分を許せない",
+      "ro": "jibun wo yuruse nai",
+      "zh": "無法原諒自己",
+      "t": 111.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "誰よりも強い君以外は認めない",
+      "ro": "dare yorimo tsuyoi kimiigai ha mitome nai",
+      "zh": "除了比任何人都堅強的妳以外都不認同",
+      "t": 113.9,
+      "sectionBreak": false
+    },
+    {
+      "jp": "誰もが信じ崇めてる",
+      "ro": "daremo ga shinji agame teru",
+      "zh": "所有人都深信並崇拜著",
+      "t": 116.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "まさに最強で無敵のアイドル",
+      "ro": "masani saikyou de muteki no aidoru",
+      "zh": "正是最強無敵的偶像",
+      "t": 118.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "弱点なんて見当たらない",
+      "ro": "jakuten nante miata ranai",
+      "zh": "找不到任何弱點",
+      "t": 120.8,
+      "sectionBreak": false
+    },
+    {
+      "jp": "一番星を宿してる",
+      "ro": "ichiban hoshi wo yado shiteru",
+      "zh": "內心住著第一顆星星",
+      "t": 123.6,
+      "sectionBreak": false
+    },
+    {
+      "jp": "弱いとこなんて見せちゃダメダメ",
+      "ro": "yowai tokonante mise cha damedame",
+      "zh": "絕對不能讓人看見脆弱的一面",
+      "t": 126.8,
+      "sectionBreak": false
+    },
+    {
+      "jp": "知りたくないとこは見せずに",
+      "ro": "shiri takunaitokoha mise zuni",
+      "zh": "不讓人看見不想被知道的那一面",
+      "t": 129.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "唯一無二じゃなくちゃイヤイヤ",
+      "ro": "yuiitsumuni janakucha iyaiya",
+      "zh": "不是獨一無二的話就不要不要",
+      "t": 132.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "それこそ本物のアイ",
+      "ro": "sorekoso honmono no ai",
+      "zh": "那才是真正的愛",
+      "t": 134.9,
+      "sectionBreak": false
+    },
+    {
+      "jp": "得意の笑顔で沸かすメディア",
+      "ro": "tokui no egao de waka su media",
+      "zh": "用拿手的笑容炒熱媒體",
+      "t": 137.9,
+      "sectionBreak": true
+    },
+    {
+      "jp": "隠しきる この秘密だけは",
+      "ro": "kakushi kiru   kono himitsu dakeha",
+      "zh": "徹底隱藏 唯獨這個秘密",
+      "t": 141.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "愛してるって嘘で積むキャリア",
+      "ro": "itoshi terutte uso de tsumu kyaria",
+      "zh": "用「我愛你」這句謊言堆疊出的職業生涯",
+      "t": 144.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "これこそ私なりの愛だ",
+      "ro": "korekoso watashi narino meda",
+      "zh": "這就是屬於我的愛",
+      "t": 147.7,
+      "sectionBreak": false
+    },
+    {
+      "jp": "流れる汗も綺麗なアクア",
+      "ro": "nagare ru ase mo kirei na akua",
+      "zh": "連流下的汗水都像清澈的海水",
+      "t": 149.3,
+      "sectionBreak": false
+    },
+    {
+      "jp": "ルビーを隠したこの瞼",
+      "ro": "rubii wo kakushi takono mabuta",
+      "zh": "這雙藏著紅寶石般淚光的眼瞼",
+      "t": 150.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "歌い 踊り 舞う私はマリア",
+      "ro": "utai   odori   mau watashi ha maria",
+      "zh": "歌唱 舞動 飛舞的我是瑪利亞",
+      "t": 154.0,
+      "sectionBreak": false
+    },
+    {
+      "jp": "そう 嘘はとびきりの愛だ",
+      "ro": "sou   uso hatobikirino meda",
+      "zh": "沒錯 謊言就是極致的愛",
+      "t": 157.4,
+      "sectionBreak": false
+    },
+    {
+      "jp": "誰かに愛されたことも",
+      "ro": "dareka ni aisa retakotomo",
+      "zh": "不曾被誰愛過",
+      "t": 160.5,
+      "sectionBreak": true
+    },
+    {
+      "jp": "誰かのこと愛したこともない",
+      "ro": "dareka nokoto itoshi takotomonai",
+      "zh": "也不曾愛過誰",
+      "t": 163.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "そんな私の嘘がいつか本当になること",
+      "ro": "sonna watashi no uso gaitsuka hontou ninarukoto",
+      "zh": "這樣的我所說的謊言 總有一天能夠成真",
+      "t": 166.3,
+      "sectionBreak": false
+    },
+    {
+      "jp": "（信じてる）",
+      "ro": "( shinji teru )",
+      "zh": "（我相信著）",
+      "t": 169.2,
+      "sectionBreak": true
+    },
+    {
+      "jp": "いつかきっと全部手に入れる",
+      "ro": "itsukakitto zenbu teniire ru",
+      "zh": "總有一天一定要得到全部",
+      "t": 172.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "私はそう 欲張りなアイドル",
+      "ro": "watashi hasou   yokubari na aidoru",
+      "zh": "沒錯 我就是貪心的偶像",
+      "t": 175.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "等身大でみんなのこと",
+      "ro": "toushindai deminnanokoto",
+      "zh": "用最真實的自己",
+      "t": 177.9,
+      "sectionBreak": false
+    },
+    {
+      "jp": "ちゃんと愛したいから",
+      "ro": "chanto itoshi taikara",
+      "zh": "好好地去愛每一個人 所以",
+      "t": 181.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "今日も嘘をつくの",
+      "ro": "kyou mo uso wotsukuno",
+      "zh": "今天也繼續撒謊",
+      "t": 184.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "この言葉がいつか本当になる日を願って",
+      "ro": "kono kotoba gaitsuka hontou ninaru nichi wo negatsu te",
+      "zh": "祈願著這句話總有一天能成真",
+      "t": 186.5,
+      "sectionBreak": false
+    },
+    {
+      "jp": "それでもまだ君と君にだけは言えずにいたけど",
+      "ro": "soredemomada kun to kun nidakeha ie zuniitakedo",
+      "zh": "即便如此 卻唯獨對你一直說不出口",
+      "t": 189.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "あぁ やっと言えた",
+      "ro": "aa   yatto ie ta",
+      "zh": "啊 終於說出口了",
+      "t": 192.1,
+      "sectionBreak": false
+    },
+    {
+      "jp": "これは絶対嘘じゃない",
+      "ro": "koreha zettai uso janai",
+      "zh": "這絕對不是謊言",
+      "t": 193.2,
+      "sectionBreak": false
+    },
+    {
+      "jp": "愛してる",
+      "ro": "itoshi teru",
+      "zh": "我愛你",
+      "t": 193.7,
+      "sectionBreak": false
+    }
+  ]
+}

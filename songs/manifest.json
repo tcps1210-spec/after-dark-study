@@ -12,5 +12,47 @@
     "artist": "Aqua Timez",
     "anime": "BLEACH 第6期 OP",
     "year": 2007
+  },
+  {
+    "id": "idol",
+    "title": "アイドル",
+    "artist": "YOASOBI",
+    "anime": "【我推的孩子】OP",
+    "year": 2023
+  },
+  {
+    "id": "mela",
+    "title": "Mela!",
+    "artist": "緑黄色社会",
+    "anime": "殭屍100 OP",
+    "year": 2023
+  },
+  {
+    "id": "anytime-anywhere",
+    "title": "Anytime Anywhere",
+    "artist": "milet",
+    "anime": "葬送的芙莉蓮 ED1",
+    "year": 2023
+  },
+  {
+    "id": "bling-bang-bang-born",
+    "title": "Bling-Bang-Bang-Born",
+    "artist": "Creepy Nuts",
+    "anime": "Mashle S2 OP",
+    "year": 2023
+  },
+  {
+    "id": "mixed-nuts",
+    "title": "Mixed Nuts",
+    "artist": "Official髭男dism",
+    "anime": "間諜家家酒 S2 OP",
+    "year": 2023
+  },
+  {
+    "id": "tabako",
+    "title": "たばこ",
+    "artist": "コレサワ",
+    "anime": "",
+    "year": 2017
   }
 ]

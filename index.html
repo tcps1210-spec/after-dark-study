@@ -165,7 +165,7 @@
           <div class="song-title">${s.title}</div>
           <div class="song-sub">${s.artist}${s.year ? ' · ' + s.year : ''}</div>
         </div>
-        <div class="anime-tag">${s.anime || ''}</div>
+        ${s.anime ? `<div class="anime-tag">${s.anime}</div>` : ''}
       `;
       list.appendChild(a);
     }
